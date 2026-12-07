@@ -78,3 +78,21 @@ $("cont").onclick=()=>{const n=next();if(n){tab=n.i<39?0:1;open=n.i;toggle(n.i,n
 load();render();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </script></body></html>
+<button id="instalar" hidden>Instalar app</button>
+
+<script>
+let promptInstalacao;
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  promptInstalacao = e;
+  document.getElementById('instalar').hidden = false;
+});
+
+document.getElementById('instalar').addEventListener('click', async () => {
+  promptInstalacao.prompt();
+  const { outcome } = await promptInstalacao.userChoice;
+  console.log('Resultado:', outcome); // "accepted" ou "dismissed"
+  promptInstalacao = null;
+});
+</script>
