@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#7A2E3B">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon.svg">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Minha leitura bíblica</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
@@ -68,4 +68,13 @@ function render(){
   const h=document.createElement("button");h.className="bh";
   h.innerHTML=`<b></b><span class="bar"><i style="width:${k/b.c*100}%"></i></span><small>${k}/${b.c}</small>`;
   h.querySelector("b").textContent=b.n;h.onclick=()=>{open=open==i?null:i;render()};d.append(h);
-  if(open==i){const g=document.createElement("div");g.className="grid";const rs=new Set(S.r[i]
+  if(open==i){const g=document.createElement("div");g.className="grid";const rs=new Set(S.r[i]||[]);
+   for(let c=1;c<=b.c;c++){const x=document.createElement("button");x.textContent=c;x.className=rs.has(c)?"r":"";x.onclick=()=>toggle(i,c);g.append(x)}
+   const a=document.createElement("button");a.className="all";a.textContent=k==b.c?"Desmarcar livro":"Marcar livro inteiro";
+   a.onclick=()=>{S.r[i]=k==b.c?[]:Array.from({length:b.c},(_,j)=>j+1);if(k<b.c&&!S.d.includes(today()))S.d.push(today());save();render()};g.append(a);d.append(g)}
+  L.append(d)})}
+$("tAT").onclick=()=>{tab=0;render()};$("tNT").onclick=()=>{tab=1;render()};
+$("cont").onclick=()=>{const n=next();if(n){tab=n.i<39?0:1;open=n.i;toggle(n.i,n.c)}};
+load();render();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script></body></html>
